@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java OOP Concepts</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f5f7fa; color: #333; line-height: 1.6; }
+        header { background: #2c3e50; color: white; padding: 1rem; text-align: center; }
+        .container { width: 90%; max-width: 1000px; margin: 0 auto; padding: 1rem; }
+        .topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin: 2rem 0; }
+        .topic { background: white; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .topic:hover { transform: translateY(-5px); }
+        .topic h3 { color: #2c3e50; margin-bottom: 0.5rem; }
+        .btn { display: inline-block; background: #3498db; color: white; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; margin-top: 0.5rem; }
+        .code-editor { background: #2d2d2d; border-radius: 8px; margin: 1rem 0; overflow: hidden; }
+        .editor-header { background: #1e1e1e; padding: 0.5rem; color: #ccc; display: flex; justify-content: space-between; }
+        .code-area { padding: 1rem; color: #f8f8f2; font-family: monospace; white-space: pre; overflow-x: auto; }
+        .keyword { color: #f92672; }
+        .class-name { color: #a6e22e; }
+        .string { color: #e6db74; }
+        .comment { color: #75715e; }
+        .tab { padding: 0.5rem 1rem; cursor: pointer; border-bottom: 2px solid transparent; }
+        .tab.active { border-color: #3498db; color: #3498db; }
+        .tabs { display: flex; border-bottom: 1px solid #ddd; }
+        .tab-content { display: none; padding: 1rem; background: white; }
+        .tab-content.active { display: block; }
+        footer { background: #2c3e50; color: white; text-align: center; padding: 1rem; margin-top: 2rem; }
+        @media (max-width: 600px) { .topics { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>JAVA OOP CONCEPTS</h1>
+        <p>• Classes </p>
+        <P>• Objects </p>
+        <P>•    Inheritance </p>
+        <P>•    Polymorphism </p>
+        <P>•   Collections </p>
+        <P>•  Exceptions </p>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <div class="tab active" data-tab="topics">Topics</div>
+            <div class="tab" data-tab="examples">Code Examples</div>
+            <div class="tab" data-tab="visual">Visualizations</div>
+        </div>
+
+        <div id="topics-content" class="tab-content active">
+            <h2>Core Java OOP Concepts</h2>
+            <div class="topics">
+                <div class="topic">
+                    <h3>Classes & Objects</h3>
+                    <p>Classes define the blueprint, and objects are the real-world instances created from that blueprint</p>
+                    <button class="btn" onclick="showExample('classes')">View Example</button>
+                </div>
+                <div class="topic">
+                    <h3>Inheritance</h3>
+                    <p>Inheritance allows a class to acquire the properties and behaviors of another class, promoting code reusability</p>
+                    <button class="btn" onclick="showExample('inheritance')">View Example</button>
+                </div>
+                <div class="topic">
+                    <h3>Polymorphism</h3>
+                    <p>Polymorphism allows the same method or object to behave differently based on context</p>
+                    <button class="btn" onclick="showExample('polymorphism')">View Example</button>
+                </div>
+                <div class="topic">
+                    <h3>Collections</h3>
+                    <p>Collections in Java provide a framework to store, manage, and manipulate groups of objects efficiently</p>
+                    <button class="btn" onclick="showExample('collections')">View Example</button>
+                </div>
+                <div class="topic">
+                    <h3>Exceptions</h3>
+                    <p>Exception handling in Java ensures smooth program execution by catching and managing runtime errors</p>
+                    <button class="btn" onclick="showExample('exceptions')">View Example</button>
+                </div>
+                <div class="topic">
+                    <h3>JDBC</h3>
+                    <p> API that allows Java programs to connect and interact with databases</p>
+                    <button class="btn" onclick="showExample('jdbc')">View Example</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="examples-content" class="tab-content">
+            <h2>Code Examples</h2>
+            <div class="code-editor">
+                <div class="editor-header">
+                    <span id="example-title">Student.java</span>
+                    <button class="btn" style="padding: 0.2rem 0.5rem; font-size: 0.8rem;" onclick="copyCode()">Copy Code</button>
+                </div>
+                <pre id="code-display" class="code-area"><code>// Select a topic to view code example</code></pre>
+            </div>
+        </div>
+
+        <div id="visual-content" class="tab-content">
+            <h2>Concept Visualizations</h2>
+            <div style="background: white; padding: 1rem; border-radius: 8px;">
+                <h3>Inheritance Hierarchy</h3>
+                <div style="text-align: center; margin: 1rem 0;">
+                    <div style="background: #2c3e50; color: white; padding: 0.5rem; margin: 0.5rem auto; width: 150px; border-radius: 4px;">Animal</div>
+                    <div style="display: flex; justify-content: center;">
+                        <div style="margin: 0 1rem;">
+                            <div style="background: #3498db; color: white; padding: 0.5rem; margin: 0.5rem; width: 120px; border-radius: 4px;">Dog</div>
+                            <div style="background: #2980b9; color: white; padding: 0.5rem; margin: 0.5rem; width: 100px; border-radius: 4px;">Labrador</div>
+                        </div>
+                        <div style="margin: 0 1rem;">
+                            <div style="background: #3498db; color: white; padding: 0.5rem; margin: 0.5rem; width: 120px; border-radius: 4px;">Cat</div>
+                            <div style="background: #2980b9; color: white; padding: 0.5rem; margin: 0.5rem; width: 100px; border-radius: 4px;">Siamese</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn" onclick="animateHierarchy()">Animate Relationship</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p> JAVA E-LEARNING PLATFORM (OOPJ) &copy; 2025</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.getAttribute('data-tab') + '-content').classList.add('active');
+            });
+        });
+
+        const examples = {
+            classes: {
+                title: "Student.java",
+                code: `<span class="keyword">public class</span> <span class="class-name">Student</span> {
+    <span class="keyword">private</span> String name;
+    <span class="keyword">private</span> <span class="keyword">int</span> age;
+    
+    <span class="comment">// Constructor</span>
+    <span class="keyword">public</span> Student(String name, <span class="keyword">int</span> age) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.age = age;
+    }
+    
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> main(String[] args) {
+        Student student = <span class="keyword">new</span> Student(<span class="string">"Alice"</span>, 20);
+        System.out.println(student.name + <span class="string">" is "</span> + student.age);
+    }
+}`
+            },
+            inheritance: {
+                title: "InheritanceExample.java",
+                code: `<span class="keyword">class</span> <span class="class-name">Animal</span> {
+    <span class="keyword">public</span> <span class="keyword">void</span> sound() {
+        System.out.println(<span class="string">"Animal sound"</span>);
+    }
+}
+
+<span class="keyword">class</span> <span class="class-name">Dog</span> <span class="keyword">extends</span> <span class="class-name">Animal</span> {
+    <span class="keyword">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> sound() {
+        System.out.println(<span class="string">"Bark"</span>);
+    }
+}
+
+<span class="keyword">class</span> <span class="class-name">InheritanceExample</span> {
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> main(String[] args) {
+        Animal dog = <span class="keyword">new</span> Dog();
+        dog.sound(); <span class="comment">// Output: Bark</span>
+    }
+}`
+            },
+            polymorphism: {
+                title: "PolymorphismExample.java",
+                code: `<span class="keyword">interface</span> <span class="class-name">Shape</span> {
+    <span class="keyword">double</span> area();
+}
+
+<span class="keyword">class</span> <span class="class-name">Circle</span> <span class="keyword">implements</span> <span class="class-name">Shape</span> {
+    <span class="keyword">private</span> <span class="keyword">double</span> radius;
+    
+    <span class="keyword">public</span> Circle(<span class="keyword">double</span> radius) {
+        <span class="keyword">this</span>.radius = radius;
+    }
+    
+    <span class="keyword">@Override</span>
+    <span class="keyword">public</span> <span class="keyword">double</span> area() {
+        <span class="keyword">return</span> Math.PI * radius * radius;
+    }
+}
+
+<span class="keyword">class</span> <span class="class-name">PolymorphismExample</span> {
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> main(String[] args) {
+        Shape shape = <span class="keyword">new</span> Circle(5.0);
+        System.out.println(<span class="string">"Area: "</span> + shape.area());
+    }
+}`
+            }
+        };
+
+        function showExample(type) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelector('.tab[data-tab="examples"]').classList.add('active');
+            document.getElementById('examples-content').classList.add('active');
+            
+            const example = examples[type];
+            document.getElementById('example-title').textContent = example.title;
+            document.getElementById('code-display').innerHTML = example.code;
+        }
+
+        function copyCode() {
+            const codeText = document.getElementById('code-display').textContent;
+            navigator.clipboard.writeText(codeText).then(() => {
+                alert('Code copied to clipboard!');
+            });
+        }
+
+        function animateHierarchy() {
+            const elements = document.querySelectorAll('#visual-content div[style*="background"]');
+            elements.forEach((el, i) => {
+                setTimeout(() => {
+                    el.style.transform = 'scale(1.1)';
+                    el.style.transition = 'transform 0.3s';
+                    setTimeout(() => el.style.transform = 'scale(1)', 300);
+                }, i * 200);
+            });
+        }
+    </script>
+</body>
+</html>
+
